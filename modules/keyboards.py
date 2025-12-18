@@ -1,6 +1,9 @@
-from telebot import types
+from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 
-def main_keyboard():
-    keyboard = types.ReplyKeyboardMarkup(resize_keyboard=True)
-    keyboard.row("حسابي", "الإعدادات", "مساعدة")
-    return keyboard
+def main_menu():
+    keyboard = [
+        [InlineKeyboardButton("حسابي", callback_data="account")],
+        [InlineKeyboardButton("الإعدادات", callback_data="settings")],
+        [InlineKeyboardButton("مساعدة", callback_data="help")]
+    ]
+    return InlineKeyboardMarkup(keyboard)
